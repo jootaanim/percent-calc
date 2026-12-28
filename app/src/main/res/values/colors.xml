@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 라이트 모드 — 깔끔한 모던 핀테크 스타일(블루 포인트) -->
+    <color name="ground">#F2F4F6</color>
+    <color name="card">#FFFFFF</color>
+    <color name="card_stroke">#E5E8EB</color>
+    <color name="fill">#F1F4F8</color>
+    <color name="fill_strong">#E5EAF0</color>
+    <color name="accent">#3182F6</color>
+    <color name="accent_deep">#1B64DA</color>
+    <color name="accent_soft">#E8F3FF</color>
+    <color name="accent_track">#D6E7FD</color>
+    <color name="accent_border">#BBD6FE</color>
+    <color name="up">#F04452</color>
+    <color name="up_soft">#FFEEEF</color>
+    <color name="down">#3182F6</color>
+    <color name="down_soft">#E8F3FF</color>
+    <color name="text_primary">#191F28</color>
+    <color name="text_secondary">#4E5968</color>
+    <color name="text_muted">#8B95A1</color>
+    <color name="text_faint">#B0B8C4</color>
+    <color name="disabled">#C4CBD3</color>
+    <color name="divider">#E5E8EB</color>
+    <color name="ripple">#1A191F28</color>
+    <color name="white">#FFFFFF</color>
+    <color name="scrim">#66000000</color>
+</resources>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 기본(영어) 문자열 — 지원하지 않는 언어는 이 값으로 표시된다. -->
+    <string name="app_name">Simple Percentage Calculator</string>
+    <string name="tab_calc">Calculate</string>
+    <string name="tab_history">History</string>
+    <string name="tab_more">More</string>
+    <string name="btn_info_desc">Contact &amp; app info</string>
+    <string name="back_desc">Back</string>
+    <string name="mode_discount">Discount</string>
+    <string name="mode_ratio">Ratio (%)</string>
+    <string name="mode_change">Change %</string>
+    <string name="mode_x_of_y">X% of Y</string>
+    <string name="mode_reverse">Reverse price</string>
+    <string name="mode_breakeven">Break-even</string>
+    <string name="desc_discount">See the final price and how much you save after a discount.</string>
+    <string name="desc_ratio">Find out what percentage A is of B.</string>
+    <string name="desc_change">See how much something rose or fell from A to B.</string>
+    <string name="desc_x_of_y">Get the value of a percentage plus the amount after +A% and -A%.</string>
+    <string name="desc_reverse">Work backward from a final price to the original before discount or tax.</string>
+    <string name="desc_breakeven">See what gain is needed to recover a loss.</string>
+    <string name="label_original_price">Original price</string>
+    <string name="label_discount_percent">Discount (%)</string>
+    <string name="label_extra_discount">Extra discount</string>
+    <string name="label_extra_discount_percent">Extra discount (%)</string>
+    <string name="label_ratio_a">A (value to compare)</string>
+    <string name="label_ratio_b">B (base value)</string>
+    <string name="label_change_a">Before (A)</string>
+    <string name="label_change_b">After (B)</string>
+    <string name="label_base_value">Base value (B)</string>
+    <string name="label_percent">Percentage (A%)</string>
+    <string name="label_final_price">Final price</string>
+    <string name="label_vat_percent">Tax rate (%)</string>
+    <string name="label_loss_percent">Loss (%)</string>
+    <string name="hint_amount">Enter amount (e.g. 50,000)</string>
+    <string name="hint_percent">Enter percent (e.g. 20)</string>
+    <string name="hint_value">Enter value (e.g. 200)</string>
+    <string name="hint_loss">Enter loss (e.g. 20)</string>
+    <string name="reverse_vat">Incl. tax</string>
+    <string name="reverse_discount">After discount</string>
+    <string name="presets_label">Quick pick</string>
+    <string name="decimals_label">Decimal places</string>
+    <string name="result_empty_title">Enter a number to calculate right away</string>
+    <string name="result_empty_sub">Results update as you type</string>
+    <string name="result_final_price">Final price</string>
+    <string name="result_saved">You save</string>
+    <string name="result_ratio">Percentage</string>
+    <string name="result_change">Change</string>
+    <string name="result_up">Up</string>
+    <string name="result_down">Down</string>
+    <string name="result_no_change">No change</string>
+    <string name="result_difference">Difference</string>
+    <string name="x_of_y_label">%2$s%% of %1$s</string>
+    <string name="break_plus_fmt">+%1$s%% (increased)</string>
+    <string name="break_minus_fmt">-%1$s%% (decreased)</string>
+    <string name="label_supply_price">Price before tax</string>
+    <string name="label_original_from_discount">Original price (list)</string>
+    <string name="row_vat_amount">Tax amount</string>
+    <string name="row_total_amount">Total</string>
+    <string name="row_discount_amount">Discount amount</string>
+    <string name="row_final_price">Final price</string>
+    <string name="result_breakeven">Gain needed to recover</string>
+    <string name="row_loss_rate">Loss</string>
+    <string name="row_remaining">Remaining of 100</string>
+    <string name="breakeven_hint">Recovering a loss takes a bigger gain than the loss itself. Tap an example to calculate it.</string>
+    <string name="example_fmt">%1$s%% → +%2$s%%</string>
+    <string name="err_division_zero">Cannot divide by zero</string>
+    <string name="err_invalid_number">Please check the number</string>
+    <string name="err_discount_over_100">Discount must be under 100%</string>
+    <string name="err_vat_min">Tax rate must be greater than -100%</string>
+    <string name="err_breakeven_full">A loss of 100% or more cannot be recovered</string>
+    <string name="err_breakeven_negative">Loss must be 0% or more</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_save">Save to history</string>
+    <string name="snack_copied">Result copied</string>
+    <string name="snack_saved">Saved to history</string>
+    <string name="snack_nothing_to_copy">There is no result to copy</string>
+    <string name="snack_nothing_to_save">There is no result to save</string>
+    <string name="history_subtitle">Tap a saved calculation to load it again.</string>
+    <string name="history_count_fmt">%1$d saved · up to 100</string>
+    <string name="btn_clear_all">Clear all</string>
+    <string name="history_empty_title">No saved calculations yet</string>
+    <string name="history_empty_sub">Tap “Save to history” below a result and it will show up here.</string>
+    <string name="dialog_clear_history_title">Delete all history?</string>
+    <string name="dialog_clear_history_msg">All %1$d saved calculations will be deleted and cannot be restored.</string>
+    <string name="snack_history_deleted">Removed from history</string>
+    <string name="snack_history_cleared">All history cleared</string>
+    <string name="snack_history_loaded">Loaded saved calculation</string>
+    <string name="history_delete_desc">Delete entry</string>
+    <string name="more_subtitle">Language, theme, and app info</string>
+    <string name="section_language">Language</string>
+    <string name="language_label">App language</string>
+    <string name="language_system">System default</string>
+    <string name="dialog_language_title">Choose language</string>
+    <string name="section_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="section_about">Contact &amp; app info</string>
+    <string name="row_info">Contact &amp; app info</string>
+    <string name="row_info_sub">Developer psdus · psdus0331@gmail.com</string>
+    <string name="row_contact">Contact page</string>
+    <string name="row_contact_sub">Open the contact page</string>
+    <string name="row_privacy">Privacy policy</string>
+    <string name="row_privacy_sub">View the privacy policy</string>
+    <string name="btn_change">Change</string>
+    <string name="btn_open">Open</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_ok">OK</string>
+    <string name="info_subtitle">Send any issues or ideas to our email.</string>
+    <string name="info_section_contact">Contact</string>
+    <string name="info_operator">Developer</string>
+    <string name="info_email">Email</string>
+    <string name="btn_send_email">Send email</string>
+    <string name="btn_copy_email">Copy email</string>
+    <string name="snack_email_copied">Email address copied</string>
+    <string name="info_section_app">App info</string>
+    <string name="info_app_version">App version</string>
+    <string name="info_local_notice">Calculations and settings are stored only on this device and are never sent to a server.</string>
+    <string name="info_ad_notice">This app shows a Google AdMob banner at the bottom. Internet access and the advertising ID may be used for ads.</string>
+    <string name="toast_cant_open_browser">Can\'t open the browser</string>
+    <string name="toast_no_email_app">Can\'t open an email app</string>
+
+    <!-- 번역하지 않는 값 -->
+    <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/percent-calc/privacy-policy.html</string>
+    <string name="contact_url" translatable="false">https://jootaanim.github.io/percent-calc/contact.html</string>
+    <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/7344301104</string>
+    <string name="app_version_label" translatable="false">v1.0.0</string>
+    <string name="info_operator_value" translatable="false">psdus</string>
+    <string name="info_email_value" translatable="false">psdus0331@gmail.com</string>
+</resources>

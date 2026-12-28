@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단 퍼센트 계산기 — 입력하면 바로 계산</title>
+<meta name="description" content="초간단 퍼센트 계산기: 할인·비율·증감률·역산·본전 수익률을 입력하는 즉시 계산. 원탭 복사, 최대 100건 기록 저장, 다크 모드, 10개 언어 지원. 계산 기록은 기기 내부에만 저장됩니다.">
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#4E5968; --muted:#8B95A1; --accent:#3182F6; --accent-deep:#1B64DA; --accent-soft:#E8F3FF; --up:#F04452; --up-soft:#FFEEEF; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.65; word-break:keep-all; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding: 4px 4px 24px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+  .brand img { width:38px; height:38px; border-radius:12px; }
+  header a { color:var(--sub); text-decoration:none; font-size:14px; font-weight:600; }
+  .hero { background:var(--card); border-radius:28px; padding:40px 32px; text-align:center; box-shadow:0 2px 12px rgba(25,31,40,.04); }
+  .hero img.app { width:112px; height:112px; border-radius:28px; box-shadow:0 8px 24px rgba(49,130,246,.25); }
+  .hero h1 { font-size:38px; margin:18px 0 8px; letter-spacing:-.03em; }
+  .hero p { color:var(--sub); font-size:17px; margin:0 auto; max-width:580px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px; }
+  .badge { background:var(--ground); color:#4E5968; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; }
+  .badge.accent { background:var(--accent-soft); color:var(--accent-deep); }
+  .badge.red { background:var(--up-soft); color:#D92D20; }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:36px 4px 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:22px; padding:22px 22px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  .card .emoji { font-size:24px; }
+  .card h3 { font-size:17px; margin:10px 0 6px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--sub); font-size:14px; }
+  .notice { background:var(--card); border-radius:22px; padding:22px; margin-top:12px; font-size:14px; color:var(--sub); }
+  .notice strong { color:var(--text); }
+  .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .links a { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 18px; border-radius:14px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:36px; }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="icon-512.png" alt="초간단 퍼센트 계산기 아이콘"> 초간단 퍼센트 계산기</div>
+    <a href="privacy-policy.html">개인정보처리방침</a>
+  </header>
+
+  <section class="hero">
+    <img class="app" src="icon-512.png" alt="초간단 퍼센트 계산기 앱 아이콘">
+    <h1>초간단 퍼센트 계산기</h1>
+    <p>숫자만 넣으면 바로 답이 나와요. 할인·비율·증감률·역산·본전 수익률까지, 자주 쓰는 퍼센트 계산 6가지를 한 화면에서 입력하는 즉시 계산합니다. 10개 언어로 깔끔하게 써 보세요.</p>
+    <div class="badges">
+      <span class="badge accent">입력 즉시 실시간 계산</span>
+      <span class="badge red">원탭 복사·기록 저장</span>
+      <span class="badge">기기 내부에만 저장</span>
+      <span class="badge">10개 언어 지원</span>
+      <span class="badge">무료 · 회원가입 없음</span>
+    </div>
+    <div class="links" style="justify-content:center">
+      <a href="privacy-policy.html">개인정보처리방침 보기</a>
+      <a href="contact.html" style="background:#fff;color:#191F28;border:1px solid #E5E8EB">문의하기</a>
+    </div>
+  </section>
+
+  <h2>주요 기능</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🏷️</div>
+      <h3>할인·세일</h3>
+      <p>원가와 할인율을 넣으면 최종 가격과 절약액을 계산해요. ‘추가 할인’을 켜면 두 번 할인도 한 번에 계산합니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>비율(%)</h3>
+      <p>A가 B의 몇 %인지 계산하고, 시각적인 프로그레스 바와 함께 보여 줘요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📈</div>
+      <h3>증감률</h3>
+      <p>A에서 B로 얼마나 올랐거나 내렸는지 상승·하락 배지와 차이 금액으로 알려 줘요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🧮</div>
+      <h3>X의 Y%</h3>
+      <p>기준값의 퍼센트 금액과 +A%·-A% 결과를 한 화면에 함께 보여 줘요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🧾</div>
+      <h3>역산·원가</h3>
+      <p>부가세가 포함된 최종 가격에서 공급가와 부가세를, 할인된 가격에서 원래 가격(정가)과 할인액을 거꾸로 계산해요. 예: 10% 부가세 포함 110,000 → 공급가 100,000 + 부가세 10,000.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔁</div>
+      <h3>본전 수익률</h3>
+      <p>-X% 손실을 회복하려면 몇 % 올라야 하는지 계산해요. 예: 20% 손실 → +25% 필요. 미니 예시를 눌러 바로 계산해 볼 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📋</div>
+      <h3>원탭 복사·기록 저장</h3>
+      <p>결과를 한 번에 복사하고, 최대 100건까지 기록에 저장해요. 기록을 누르면 그 계산을 다시 불러오고, 개별·전체 삭제도 됩니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔢</div>
+      <h3>소수점·콤마·빠른 선택</h3>
+      <p>소수점 자릿수 0/1/2/4를 고를 수 있고 천 단위 콤마를 자동으로 붙여요. 5%·10%·15%·20%·30%·50% 칩으로 빠르게 입력합니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌙</div>
+      <h3>라이트·다크 모드</h3>
+      <p>라이트 모드와 다크 모드 모두 높은 대비와 가독성을 유지해요. 시스템 설정을 따르거나 직접 고를 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3>10개 언어 지원</h3>
+      <p>한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어를 지원해요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">✉️</div>
+      <h3>문의하기 · 앱 정보</h3>
+      <p>헤더의 i 버튼으로 어디서나 문의하기 화면을 열어 운영자·이메일·문의 페이지를 확인할 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔒</div>
+      <h3>내 기기에만 저장</h3>
+      <p>계산 기록과 설정은 서버로 전송하지 않고 기기 내부에만 보관합니다. 계정도 로그인도 필요 없어요.</p>
+    </div>
+  </div>
+
+  <h2>알려 두실 점</h2>
+  <div class="notice">
+    <p style="margin:0 0 8px"><strong>광고 안내.</strong> 앱 하단에는 Google AdMob 배너 광고가 게재되며, 광고 맞춤설정에 광고 ID가 사용될 수 있습니다. 자세한 내용은 <a href="privacy-policy.html">개인정보처리방침</a>에서 확인하세요.</p>
+    <p style="margin:0 0 8px"><strong>기기 내부 저장.</strong> 계산 기록·설정은 이용자의 기기(SharedPreferences)에만 저장됩니다. 기록 화면의 전체 삭제로 지우거나 앱을 삭제하면 함께 지워집니다.</p>
+    <p style="margin:0 0 8px"><strong>문의.</strong> 운영자 psdus · <a href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a> · <a href="contact.html">문의 페이지</a></p>
+  </div>
+
+  <footer>
+    © 2026 초간단 퍼센트 계산기 · <a href="privacy-policy.html">개인정보처리방침</a> · <a href="contact.html">문의하기</a>
+  </footer>
+</div>
+</body>
+</html>
