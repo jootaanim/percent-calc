@@ -551,7 +551,7 @@ class MainActivityTest {
         assertEquals("운영자", (requireTag(act, "info_operator").parent as LinearLayout).getChildAt(0).let { (it as TextView).text.toString() })
         assertEquals("psdus", textOf(act, "info_operator"))
         assertEquals("psdus0331@gmail.com", textOf(act, "info_email"))
-        assertEquals("v1.0.0", textOf(act, "app_version"))
+        assertEquals("v1.0.1", textOf(act, "app_version"))
 
         // 이메일 복사
         clickTag(act, "btn_email_copy")
@@ -617,7 +617,7 @@ class MainActivityTest {
         clickTag(act, "tab_more")
         assertNotNull(findTag(act.window.decorView, "more_screen"))
         assertEquals("시스템 기본", textOf(act, "language_value"))
-        assertEquals("v1.0.0", textOf(act, "app_version"))
+        assertEquals("v1.0.1", textOf(act, "app_version"))
         assertTrue((requireTag(act, "local_only_notice") as TextView).text.contains("이 기기에만 저장"))
         assertTrue((requireTag(act, "admob_notice") as TextView).text.contains("Google AdMob"))
 
