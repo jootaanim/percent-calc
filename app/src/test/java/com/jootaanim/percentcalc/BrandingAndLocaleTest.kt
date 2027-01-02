@@ -151,7 +151,7 @@ class BrandingAndLocaleTest {
             )) {
                 assertTrue("non-blank $tag/$id", c.getString(id).isNotBlank())
             }
-            assertEquals("v1.0.1", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.2", c.getString(R.string.app_version_label))
             assertEquals("psdus", c.getString(R.string.info_operator_value))
             assertEquals("psdus0331@gmail.com", c.getString(R.string.info_email_value))
             if (tag != "en") {
@@ -177,11 +177,12 @@ class BrandingAndLocaleTest {
         val res = resDir()
         val untranslated = setOf(
             "privacy_policy_url", "contact_url", "admob_banner_unit_id",
+            "play_store_url", "developer_apps_url",
             "app_version_label", "info_operator_value", "info_email_value",
         )
         val defaultKeys = stringKeys(File(res, "values/strings.xml"))
         assertTrue("default keys >= 120", defaultKeys.size >= 120)
-        assertEquals(139, (defaultKeys - untranslated).size)
+        assertEquals(127, (defaultKeys - untranslated).size)
         val dirs = listOf(
             "values-ko", "values-ja", "values-zh-rTW", "values-es", "values-pt-rBR",
             "values-de", "values-fr", "values-in", "values-vi",

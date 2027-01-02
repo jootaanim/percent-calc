@@ -121,31 +121,21 @@
     <string name="info_ad_notice">This app shows a Google AdMob banner at the bottom. Internet access and the advertising ID may be used for ads.</string>
     <string name="toast_cant_open_browser">Can\'t open the browser</string>
     <string name="toast_no_email_app">Can\'t open an email app</string>
-    <string name="remove_ads_title">Remove ads</string>
-    <string name="remove_ads_sub">One purchase removes ads permanently for this Google account. If you reinstall the app, use Restore purchase to bring it back.</string>
-    <string name="remove_ads_button">Remove ads · %1$s</string>
-    <string name="remove_ads_done_badge">Ads removed ✓</string>
-    <string name="remove_ads_done_sub">Ads are no longer shown.</string>
-    <string name="remove_ads_restore">Restore purchase</string>
-    <string name="remove_ads_play_note">Payment is processed through Google Play.</string>
-    <string name="remove_ads_status_connecting">Connecting to Google Play…</string>
-    <string name="remove_ads_status_connected">Connected to Google Play.</string>
-    <string name="remove_ads_status_unavailable">Google Play is not available right now. Please try again shortly.</string>
-    <string name="remove_ads_status_product_unavailable">The remove-ads item could not be loaded. Please try again shortly.</string>
-    <string name="remove_ads_status_purchasing">Opening the payment screen…</string>
-    <string name="remove_ads_status_pending">Your payment is pending approval. Ads will disappear once approved.</string>
-    <string name="remove_ads_status_purchased">Ads removed.</string>
-    <string name="remove_ads_status_restored">Purchase restored.</string>
-    <string name="remove_ads_status_restore_empty">No purchase to restore was found.</string>
-    <string name="remove_ads_status_canceled">Purchase canceled.</string>
-    <string name="remove_ads_status_failed">The purchase could not be completed. Please try again shortly.</string>
-    <string name="remove_ads_status_already_owned">You already own this item. Loading your purchase…</string>
+    <string name="share_section_title">Share &amp; more apps</string>
+    <string name="settings_share_title">Share this app</string>
+    <string name="settings_more_apps_title">See developer\'s other apps</string>
+    <string name="share_chooser_title">Share app</string>
+    <string name="share_app_desc">Simple percentage calculator with 6 modes: discount, ratio, change, percent of a value, reverse price and break-even. Copy results and save up to 100 in history.</string>
+    <string name="share_app_message">%1$s — %2$s\n%3$s</string>
+    <string name="toast_share_failed">No app available to share with</string>
 
     <!-- 번역하지 않는 값 -->
     <string name="privacy_policy_url" translatable="false">https://jootaanim.github.io/percent-calc/privacy-policy.html</string>
     <string name="contact_url" translatable="false">https://jootaanim.github.io/percent-calc/contact.html</string>
     <string name="admob_banner_unit_id" translatable="false">ca-app-pub-4656291081553950/7344301104</string>
-    <string name="app_version_label" translatable="false">v1.0.1</string>
+    <string name="play_store_url" translatable="false">https://play.google.com/store/apps/details?id=com.jootaanim.percentcalc</string>
+    <string name="developer_apps_url" translatable="false">https://jootaanim.github.io/</string>
+    <string name="app_version_label" translatable="false">v1.0.2</string>
     <string name="info_operator_value" translatable="false">psdus</string>
     <string name="info_email_value" translatable="false">psdus0331@gmail.com</string>
 </resources>

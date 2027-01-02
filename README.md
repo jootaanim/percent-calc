@@ -1,9 +1,9 @@
 # 초간단 퍼센트 계산기 (Simple Percentage Calculator)
 
-입력하는 즉시 결과가 나오는 가장 간단한 퍼센트 계산기 — Android 앱 `com.jootaanim.percentcalc` v1.0.0 · 무료 + AdMob 배너 광고 전용
+입력하는 즉시 결과가 나오는 가장 간단한 퍼센트 계산기 — Android 앱 `com.jootaanim.percentcalc` v1.0.2 · 무료 + AdMob 배너 광고 전용
 
 - 패키지명: `com.jootaanim.percentcalc`
-- 버전: `1.0.0` (`versionCode 1`) — 무료 + AdMob 배너 광고 전용
+- 버전: `1.0.2` (`versionCode 3`) — 무료 + AdMob 배너 광고 전용
 - 앱 이름(10개 언어): 초간단 퍼센트 계산기 · Simple Percentage Calculator · シンプルパーセント計算機 · 簡易百分比計算機 · Calculadora de Porcentajes · Calculadora de Porcentagem · Einfacher Prozentrechner · Calculateur de Pourcentage · Kalkulator Persen Sederhana · Máy tính Phần trăm Đơn giản
 - 개인정보처리방침: https://jootaanim.github.io/percent-calc/privacy-policy.html
 - 문의 페이지: https://jootaanim.github.io/percent-calc/contact.html
@@ -19,8 +19,10 @@
   5. **역산·원가** — 부가세 포함(공급가 + 부가세) / 할인 후(원래 가격 + 할인액) 역산
   6. **본전 수익률** — -X% 손실 시 원금 회복에 필요한 +% (미니 안내 + 예시 칩)
 - **편의 기능**: 타이핑 즉시 실시간 계산, 소수점 자릿수 0/1/2/4, 천 단위 콤마 자동 포맷, 빠른 `%` 프리셋 칩(5/10/15/20/30/50%), 결과 원탭 복사(스낵바 피드백), 기록에 저장(최대 100건, 기기 내 저장, 개별/전체 삭제, 다시 불러오기), 계산식 표시
-- **하단 3탭**: 계산 / 기록 / 더보기(언어 전환 · 테마 라이트/다크/시스템 · 문의하기 · 앱 정보 · 개인정보처리방침)
-- **헤더 ⓘ(i) 버튼**: 어디서나 `문의하기 · 앱 정보` 화면 열림 — 운영자 `psdus`, 이메일 `psdus0331@gmail.com`(열기·복사), 전용 `contact.html`·`privacy-policy.html` 링크
+- **하단 3탭**: 계산 / 기록 / 더보기(앱 공유하기 · 개발자의 다른 앱 보기 · 언어 전환 · 테마 라이트/다크/시스템 · 문의하기 · 앱 정보 · 개인정보처리방침)
+- **더보기(설정) 탭 제일 위 공유 카드**: `앱 공유하기`(ACTION_SEND text/plain 시스템 공유 시트 — 앱 이름·소개·Play 스토어 링크) · `개발자의 다른 앱 보기`(ACTION_VIEW — https://jootaanim.github.io/)
+- **문의하기 · 앱 정보**: 더보기 탭의 `문의하기 · 앱 정보` 행에서 열림 — 운영자 `psdus`, 이메일 `psdus0331@gmail.com`(열기·복사), 전용 `contact.html`·`privacy-policy.html` 링크. 헤더에는 ⓘ·문의 버튼을 두지 않는다(제목만 표시).
+- **광고 안전(가이드 13번)**: `MobileAds.initialize(...)` 호출 직전에 전역 `RequestConfiguration`으로 `setMaxAdContentRating(MAX_AD_CONTENT_RATING_G)`를 적용해 18세 이상 성인·도박·주류·선정적 광고를 차단한다.
 - **비겹침 3단 구조**: 루트 세로 `LinearLayout` — 본문 `weight=1` / AdMob 배너 슬롯 / 하단 탭바. 배너 로드 전·실패·`GONE`이어도 본문·버튼과 겹치지 않음
 - **10개 언어**: ko, en(기본), ja, zh-TW, es, pt-BR, de, fr, id, vi (+ 그 외 언어는 영어 폴백)
 - **라이트 · 다크 모드** 모두 높은 대비와 가독성
@@ -37,7 +39,7 @@
 
 - 계산 기록·설정은 기기 내부 `SharedPreferences`(`percent_calc_prefs`)에만 저장하고 서버로 전송하지 않는다. 회원가입·로그인·계정 없음.
 - 권한: `INTERNET`, `ACCESS_NETWORK_STATE`, `com.google.android.gms.permission.AD_ID` (광고 전용)
-- 하단에 Google AdMob 배너 광고 표시. 모든 기능 무료 · 유료 상품·결제 기능 없음.
+- 하단에 Google AdMob 배너 광고 표시(전체이용가 G 등급 광고만 요청 — 18세 이상 성인 광고 제외). 모든 기능 무료 · 유료 상품·결제 기능 없음.
 
 ## 프로젝트 구조
 
@@ -48,7 +50,7 @@ app/src/main/java/com/jootaanim/percentcalc/
   MainActivity.kt   — 3단 루트 레이아웃 · 탭 · 상태 · 복사/저장 · 링크 · AdMob 배너
   CalcScreen.kt     — 계산 화면(모드 칩 · 입력 카드 · 결과 카드 · 프리셋 · 소수점)
   HistoryScreen.kt  — 기록 화면(다시 불러오기 · 개별/전체 삭제)
-  MoreScreen.kt     — 더보기(언어 · 테마 · 문의하기 · 앱 정보 화면)
+  MoreScreen.kt     — 더보기(앱 공유 · 언어 · 테마 · 문의하기 · 앱 정보 화면)
   Ui.kt / AppConstants.kt — 공통 UI 헬퍼 · 상수
 app/src/main/res/values*/strings.xml — 10개 언어 문자열 (tools/gen_strings.py 로 생성)
 app/src/test/java/com/jootaanim/percentcalc/ — 단위·Robolectric API 35 테스트
@@ -75,7 +77,7 @@ RELEASE_SIGNING_PROPERTIES=/workspace/downloads/percent-calc-keystore/keystore.p
 - 서명 키: `/workspace/downloads/percent-calc-keystore/percent-calc-upload.jks` (v1+v2+v3, alias `percent-calc-upload`).
   지문·빌드 방법은 같은 폴더의 `README.txt` 참조. 키 파일과 비밀번호는 Git에 커밋하지 않는다.
 - CI: GitHub Actions `.github/workflows/android.yml` — `testDebugUnitTest testReleaseUnitTest` → `assembleDebug` → `assembleRelease bundleRelease`
-- 스크린샷: `ScreenshotRenderTest` 가 Robolectric API 35(360×640dp, xxhdpi)에서 1080×1920 PNG 4장을 렌더한다(광고 없음).
+- 스크린샷: `ScreenshotRenderTest` 가 Robolectric API 35(360×640dp, xxhdpi)에서 1080×1920 PNG 5장(01_discount · 02_change_percent · 03_reverse_vat · 04_history · 05_settings)을 렌더한다(광고 없음).
 - 스토어 문구: `python3 tools/playstore_listings_10lang.py` → `downloads/percent-calc-store-v1.0.0/playstore_listings_10lang.json/.md`
 
 ## 문서

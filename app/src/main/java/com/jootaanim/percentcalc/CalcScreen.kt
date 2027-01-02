@@ -16,7 +16,7 @@ import androidx.appcompat.widget.SwitchCompat
 
 // ───────────────────────── 공통 헤더 ─────────────────────────
 
-/** 화면 맨 위 제목 줄 — 오른쪽 i 버튼으로 어디서나 ‘문의하기 · 앱 정보’를 연다. */
+/** 화면 맨 위 제목 줄 — 가이드 15번: 제목만 두고 우측 상단 i · 문의 버튼은 두지 않는다. (뒤로 버튼은 하위 화면 전용) */
 internal fun MainActivity.buildHeader(title: String, titleTag: String, showBack: Boolean = false): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -46,23 +46,6 @@ internal fun MainActivity.buildHeader(title: String, titleTag: String, showBack:
         ellipsize = TextUtils.TruncateAt.END
     }
     row.addView(tv, LinearLayout.LayoutParams(0, dp(36f), 1f).apply { gravity = Gravity.CENTER_VERTICAL })
-    if (!showBack) {
-        val info = TextView(this).apply {
-            text = "i"
-            gravity = Gravity.CENTER
-            setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f)
-            setTextColor(col(R.color.text_secondary))
-            typeface = boldTypeface()
-            includeFontPadding = false
-            background = rippleBg(col(R.color.card), 18f, strokeWidthDp = 1f, strokeColor = col(R.color.card_stroke))
-            tag = "btn_info"
-            contentDescription = getString(R.string.btn_info_desc)
-            isClickable = true
-            isFocusable = true
-            setOnClickListener { openInfo() }
-        }
-        row.addView(info, LinearLayout.LayoutParams(dp(36f), dp(36f)).apply { leftMargin = dp(8f) })
-    }
     return row
 }
 

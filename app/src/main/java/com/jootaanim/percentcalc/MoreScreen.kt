@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 
-/** ‘더보기’ 화면 — 언어, 화면 테마, 문의하기 · 앱 정보, 개인정보처리방침. */
+/** ‘더보기’ 화면 — 앱 공유, 언어, 화면 테마, 문의하기 · 앱 정보, 개인정보처리방침. */
 internal fun MainActivity.buildMoreScreen(): View {
     val col = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -15,98 +15,28 @@ internal fun MainActivity.buildMoreScreen(): View {
         setPadding(dp(16f), dp(8f), dp(16f), dp(24f))
     }
     col.addView(buildHeader(getString(R.string.tab_more), "more_title"), matchWrap())
-    col.addView(
-        styledText(getString(R.string.more_subtitle), 12.5f, col(R.color.text_secondary)).apply {
-            tag = "more_subtitle"
-            setPadding(dp(2f), dp(6f), 0, 0)
-        },
-        matchWrap(),
-    )
-    col.addView(languageCard(), matchWrap().apply { topMargin = dp(12f) })
+    // 가이드 14번 — `앱 공유하기` · `개발자의 다른 앱 보기` 카드를 더보기(설정) 탭 제일 위(헤더 바로 아래 첫 카드)에 둔다.
+    // 가이드 16번 — 제목만 봐도 아는 항목(상단 부제·공유·문의/개인정보 행)에는 회색 설명 문구를 넣지 않는다.
+    col.addView(buildShareCard(), matchWrap().apply { topMargin = dp(12f) })
+    col.addView(languageCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(themeCard(), matchWrap().apply { topMargin = dp(10f) })
-    // 광고 제거(인앱 결제) 카드 — 개인용 무광고 빌드(billing_enabled=false)에는 나오지 않는다.
-    if (billingEnabled()) {
-        col.addView(buildRemoveAdsCard(), matchWrap().apply { topMargin = dp(10f) })
-    }
     col.addView(aboutCard(), matchWrap().apply { topMargin = dp(10f) })
     return col
 }
 
-// ───────────────────────── 광고 제거 (인앱 결제: remove_ads) ─────────────────────────
+// ───────────────────────── 앱 공유 · 개발자의 다른 앱 보기 (가이드 14번) ─────────────────────────
 
-private fun MainActivity.buildRemoveAdsCard(): View {
-    val host: MainActivity = this
-    val card = sectionCard(getString(R.string.remove_ads_title), "remove_ads_card")
-    removeAdsCard = card
-
-    val badge = styledText(getString(R.string.remove_ads_done_badge), 12.5f, col(R.color.accent), bold = true).apply {
-        gravity = Gravity.CENTER
-        includeFontPadding = false
-        setPadding(dp(10f), dp(6f), dp(10f), dp(6f))
-        background = rounded(col(R.color.accent_soft), 14f)
-        visibility = View.GONE
-        tag = "remove_ads_badge"
-    }
-    card.addView(badge, matchWrap().apply { bottomMargin = dp(10f) })
-    removeAdsBadge = badge
-
-    val sub = styledText(getString(R.string.remove_ads_sub), 13f, col(R.color.text_secondary)).apply {
-        setLineSpacing(0f, 1.35f)
-        tag = "remove_ads_sub"
-    }
-    card.addView(sub, matchWrap().apply { bottomMargin = dp(14f) })
-    removeAdsSub = sub
-
-    val priceBtn = TextView(this).apply {
-        text = getString(R.string.remove_ads_button, AdFreeStore.DEFAULT_PRICE)
-        setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15f)
-        setTextColor(col(R.color.white))
-        typeface = boldTypeface()
-        gravity = Gravity.CENTER
-        includeFontPadding = false
-        background = rippleBg(col(R.color.accent), 16f)
-        isClickable = true
-        isFocusable = true
-        tag = "remove_ads_price_btn"
-        setOnClickListener { host.requestRemoveAdsPurchase() }
-    }
-    card.addView(priceBtn, LinearLayout.LayoutParams(MATCH, dp(50f)))
-    removeAdsPriceBtn = priceBtn
-
-    val restoreBtn = TextView(this).apply {
-        text = getString(R.string.remove_ads_restore)
-        setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14f)
-        setTextColor(col(R.color.text_primary))
-        typeface = boldTypeface()
-        gravity = Gravity.CENTER
-        includeFontPadding = false
-        background = rippleBg(col(R.color.fill), 14f)
-        isClickable = true
-        isFocusable = true
-        tag = "remove_ads_restore_btn"
-        setOnClickListener { host.requestRemoveAdsRestore() }
-    }
-    card.addView(restoreBtn, LinearLayout.LayoutParams(MATCH, dp(44f)).apply { topMargin = dp(8f) })
-    removeAdsRestoreBtn = restoreBtn
-
-    val note = styledText(getString(R.string.remove_ads_play_note), 11.5f, col(R.color.text_muted)).apply {
-        gravity = Gravity.CENTER_HORIZONTAL
-        setPadding(0, dp(10f), 0, 0)
-        tag = "remove_ads_play_note"
-    }
-    card.addView(note, matchWrap())
-    removeAdsPlayNote = note
-
-    val status = styledText("", 12.5f, col(R.color.accent), bold = true).apply {
-        gravity = Gravity.CENTER_HORIZONTAL
-        setPadding(0, dp(8f), 0, 0)
-        visibility = View.GONE
-        tag = "remove_ads_status"
-    }
-    card.addView(status, matchWrap())
-    removeAdsStatus = status
-
-    renderRemoveAdsCard()
+private fun MainActivity.buildShareCard(): View {
+    val card = sectionCard(getString(R.string.share_section_title), "more_share_card")
+    card.addView(
+        linkRow(getString(R.string.settings_share_title), null, "btn_share_app") { shareApp() },
+        matchWrap(),
+    )
+    card.addView(cardDivider())
+    card.addView(
+        linkRow(getString(R.string.settings_more_apps_title), null, "btn_more_apps") { openDeveloperApps() },
+        matchWrap(),
+    )
     return card
 }
 
@@ -141,7 +71,7 @@ private fun MainActivity.cardDivider(): View = View(this).apply {
 
 private fun MainActivity.linkRow(
     title: String,
-    sub: String,
+    sub: String?,
     tag: String,
     onClick: () -> Unit,
 ): View {
@@ -158,13 +88,16 @@ private fun MainActivity.linkRow(
         orientation = LinearLayout.VERTICAL
     }
     texts.addView(styledText(title, 14.5f, col(R.color.text_primary), bold = true))
-    texts.addView(
-        styledText(sub, 11.5f, col(R.color.text_muted)).apply {
-            setPadding(0, dp(3f), 0, 0)
-            maxLines = 2
-            ellipsize = TextUtils.TruncateAt.END
-        }
-    )
+    // 가이드 16번 — 부제가 없는 단순 링크 행은 제목 한 줄만 둔다.
+    if (!sub.isNullOrBlank()) {
+        texts.addView(
+            styledText(sub, 11.5f, col(R.color.text_muted)).apply {
+                setPadding(0, dp(3f), 0, 0)
+                maxLines = 2
+                ellipsize = TextUtils.TruncateAt.END
+            }
+        )
+    }
     row.addView(texts, LinearLayout.LayoutParams(0, WRAP, 1f))
     row.addView(
         styledText("›", 18f, col(R.color.text_muted), bold = true),
@@ -263,12 +196,12 @@ private fun MainActivity.aboutCard(): View {
     )
     card.addView(cardDivider())
     card.addView(
-        linkRow(getString(R.string.row_contact), getString(R.string.row_contact_sub), "btn_contact_row") { openContactPage() },
+        linkRow(getString(R.string.row_contact), null, "btn_contact_row") { openContactPage() },
         matchWrap(),
     )
     card.addView(cardDivider())
     card.addView(
-        linkRow(getString(R.string.row_privacy), getString(R.string.row_privacy_sub), "btn_privacy_row") { openPrivacyPolicy() },
+        linkRow(getString(R.string.row_privacy), null, "btn_privacy_row") { openPrivacyPolicy() },
         matchWrap(),
     )
     card.addView(cardDivider())
@@ -304,13 +237,6 @@ internal fun MainActivity.buildInfoScreen(): View {
         setPadding(dp(16f), dp(8f), dp(16f), dp(24f))
     }
     col.addView(buildHeader(getString(R.string.section_about), "info_title", showBack = true), matchWrap())
-    col.addView(
-        styledText(getString(R.string.info_subtitle), 12.5f, col(R.color.text_secondary)).apply {
-            tag = "info_subtitle"
-            setPadding(dp(2f), dp(6f), 0, 0)
-        },
-        matchWrap(),
-    )
 
     // 문의하기 카드
     val contact = sectionCard(getString(R.string.info_section_contact), "info_contact_card")
@@ -348,7 +274,7 @@ internal fun MainActivity.buildInfoScreen(): View {
 
     contact.addView(cardDivider())
     contact.addView(
-        linkRow(getString(R.string.row_contact), getString(R.string.row_contact_sub), "btn_contact_open") { openContactPage() },
+        linkRow(getString(R.string.row_contact), null, "btn_contact_open") { openContactPage() },
         matchWrap(),
     )
     col.addView(contact, matchWrap().apply { topMargin = dp(12f) })
@@ -358,7 +284,7 @@ internal fun MainActivity.buildInfoScreen(): View {
     about.addView(kvRow(getString(R.string.info_app_version), getString(R.string.app_version_label), "app_version"), matchWrap().apply { topMargin = dp(8f) })
     about.addView(cardDivider())
     about.addView(
-        linkRow(getString(R.string.row_privacy), getString(R.string.row_privacy_sub), "btn_privacy_open") { openPrivacyPolicy() },
+        linkRow(getString(R.string.row_privacy), null, "btn_privacy_open") { openPrivacyPolicy() },
         matchWrap(),
     )
     about.addView(cardDivider())

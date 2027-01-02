@@ -160,8 +160,11 @@ class MainActivityTest {
         assertNotNull(findTag(act.window.decorView, "input_original"))
         assertNotNull(findTag(act.window.decorView, "input_percent"))
         for (d in listOf(0, 1, 2, 4)) assertNotNull("dec_$d", findTag(act.window.decorView, "dec_$d"))
-        // 헤더 ⓘ 버튼
-        assertNotNull(findTag(act.window.decorView, "btn_info"))
+        // 가이드 15번 — 헤더에는 제목만 두고 정보(ⓘ) 버튼은 없다.
+        assertNull(findTag(act.window.decorView, "btn_info"))
+        val header = requireTag(act, "header_row") as ViewGroup
+        assertEquals(1, header.childCount)
+        assertEquals("calc_title", header.getChildAt(0).tag)
     }
 
     // ───────────── 할인·세일 ─────────────
@@ -543,15 +546,16 @@ class MainActivityTest {
     // ───────────── 문의하기 · 앱 정보 ─────────────
 
     @Test
-    fun infoScreen_opensFromHeader_showsContactAndReturns() {
+    fun infoScreen_opensFromMoreTabRow_showsContactAndReturns() {
         val act = launch()
-        clickTag(act, "btn_info")
+        clickTag(act, "tab_more")
+        clickTag(act, "btn_info_row")
         assertNotNull(findTag(act.window.decorView, "info_screen"))
         assertEquals("문의하기 · 앱 정보", textOf(act, "info_title"))
         assertEquals("운영자", (requireTag(act, "info_operator").parent as LinearLayout).getChildAt(0).let { (it as TextView).text.toString() })
         assertEquals("psdus", textOf(act, "info_operator"))
         assertEquals("psdus0331@gmail.com", textOf(act, "info_email"))
-        assertEquals("v1.0.1", textOf(act, "app_version"))
+        assertEquals("v1.0.2", textOf(act, "app_version"))
 
         // 이메일 복사
         clickTag(act, "btn_email_copy")
@@ -576,37 +580,46 @@ class MainActivityTest {
         assertNotNull(privacy)
         assertEquals("https://jootaanim.github.io/percent-calc/privacy-policy.html", privacy.dataString)
 
-        // 뒤로 버튼 → 계산 화면으로 복귀
+        // 뒤로 버튼 → 더보기 화면으로 복귀
         clickTag(act, "btn_info_back")
-        assertNotNull(findTag(act.window.decorView, "calc_screen"))
+        assertNotNull(findTag(act.window.decorView, "more_screen"))
         assertFalse(act.infoOpen)
     }
 
     @Test
-    fun infoScreen_opensFromEveryTab_andHardwareBackClosesIt() {
+    fun infoScreen_onlyFromMoreTabRows_andHardwareBackClosesIt() {
         val act = launch()
+        // 가이드 15번 — 어느 메인 탭에도 헤더 ⓘ 버튼이 없다.
         for (tabTag in listOf("tab_calc", "tab_history", "tab_more")) {
             clickTag(act, tabTag)
-            clickTag(act, "btn_info")
-            assertNotNull("info from $tabTag", findTag(act.window.decorView, "info_screen"))
-            act.onBackPressedDispatcher.onBackPressed()
-            idle()
-            assertFalse(act.infoOpen)
-            assertTrue("returns to $tabTag", hasTag(act, tabTag))
+            assertNull("$tabTag 헤더에 ⓘ 없음", findTag(act.window.decorView, "btn_info"))
         }
-        // 더보기의 문의하기 행·개인정보처리방침 행도 동작
+        // 더보기의 문의하기 행·개인정보처리방침 행 동작
         clickTag(act, "tab_more")
         clickTag(act, "btn_info_row")
         assertNotNull(findTag(act.window.decorView, "info_screen"))
-        clickTag(act, "btn_info_back")
-        clickTag(act, "btn_privacy_row")
+        act.onBackPressedDispatcher.onBackPressed()
+        idle()
+        assertFalse(act.infoOpen)
+        assertTrue(hasTag(act, "tab_more"))
+        clickTag(act, "btn_info_row")
+        clickTag(act, "btn_privacy_open")
         val started = shadowOf(act).nextStartedActivity
         assertNotNull(started)
         assertEquals("https://jootaanim.github.io/percent-calc/privacy-policy.html", started.dataString)
-        clickTag(act, "btn_contact_row")
+        clickTag(act, "btn_contact_open")
         val contact = shadowOf(act).nextStartedActivity
         assertNotNull(contact)
         assertEquals("https://jootaanim.github.io/percent-calc/contact.html", contact.dataString)
+        clickTag(act, "btn_info_back")
+        clickTag(act, "btn_privacy_row")
+        val rowPrivacy = shadowOf(act).nextStartedActivity
+        assertNotNull(rowPrivacy)
+        assertEquals("https://jootaanim.github.io/percent-calc/privacy-policy.html", rowPrivacy.dataString)
+        clickTag(act, "btn_contact_row")
+        val rowContact = shadowOf(act).nextStartedActivity
+        assertNotNull(rowContact)
+        assertEquals("https://jootaanim.github.io/percent-calc/contact.html", rowContact.dataString)
     }
 
     // ───────────── 더보기: 언어 · 테마 ─────────────
@@ -617,7 +630,7 @@ class MainActivityTest {
         clickTag(act, "tab_more")
         assertNotNull(findTag(act.window.decorView, "more_screen"))
         assertEquals("시스템 기본", textOf(act, "language_value"))
-        assertEquals("v1.0.1", textOf(act, "app_version"))
+        assertEquals("v1.0.2", textOf(act, "app_version"))
         assertTrue((requireTag(act, "local_only_notice") as TextView).text.contains("이 기기에만 저장"))
         assertTrue((requireTag(act, "admob_notice") as TextView).text.contains("Google AdMob"))
 

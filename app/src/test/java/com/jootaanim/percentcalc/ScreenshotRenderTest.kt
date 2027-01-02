@@ -9,9 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import androidx.test.core.app.ApplicationProvider
-import com.android.billingclient.api.BillingClient
-import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.Purchase
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -30,9 +27,9 @@ import java.time.Duration
 
 /**
  * Robolectric API 35 · 1080×1920(xxhdpi, 360×640dp) 환경에서 광고 없는 핵심 화면을 실제로 렌더해 PNG 로 저장한다.
- * v1.0.1: 광고 제거 카드(`remove_ads`)와 구매 후 화면(`ad_removed`)도 함께 렌더한다.
- * 저장 위치: downloads/percent-calc-store-v1.0.1/
- *   01_discount.png · 02_change_percent.png · 03_reverse_vat.png · 04_history.png · remove_ads.png · ad_removed.png
+ * v1.0.2: 더보기(설정) 탭 맨 위 공유 카드 화면(`05_settings`)을 추가하고, 헤더 ⓘ 가 없어진 계산 화면을 다시 렌더한다.
+ * 저장 위치: downloads/percent-calc-store-v1.0.2/screenshots/
+ *   01_discount.png · 02_change_percent.png · 03_reverse_vat.png · 04_history.png · 05_settings.png
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -46,7 +43,7 @@ class ScreenshotRenderTest {
             val env = System.getenv("SCREENSHOT_OUT_DIR")
             val candidates = listOfNotNull(
                 env?.takeIf { it.isNotBlank() }?.let { File(it) },
-                File("/workspace/downloads/percent-calc-store-v1.0.1")
+                File("/workspace/downloads/percent-calc-store-v1.0.2/screenshots")
                     .takeIf { File("/workspace/downloads").isDirectory },
                 File("build/screenshots"),
             )
@@ -59,13 +56,11 @@ class ScreenshotRenderTest {
     @Before
     fun setUp() {
         ctx.getSharedPreferences(CalcStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     @After
     fun tearDown() {
         ctx.getSharedPreferences(CalcStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
-        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     private fun idle(rounds: Int = 3) {
@@ -181,47 +176,26 @@ class ScreenshotRenderTest {
         }
     }
 
-    // ───────────── v1.0.1 인앱 결제: 광고 제거 카드 ─────────────
-
-    /** 더보기 화면을 아래로 스크롤해 `광고 제거` 카드가 화면에 들어오게 한다. */
-    private fun scrollToRemoveAdsCard(act: MainActivity) {
-        layoutFull(act)
-        val scroll = act.pageScroll ?: return
-        val card = findTag(act.window.decorView, "remove_ads_card") ?: return
-        var top = 0
-        var v: View? = card
-        while (v != null && v !== scroll) {
-            top += v.top
-            v = v.parent as? View
-        }
-        scroll.scrollTo(0, (top - 120).coerceAtLeast(0))
-        layoutFull(act)
-    }
+    // ───────────── v1.0.2: 더보기(설정) 탭 맨 위 공유 카드 ─────────────
 
     @Test
-    fun renderRemoveAdsScreens() {
+    fun renderSettingsScreen_v102() {
         val act = launch()
         clickTag(act, "tab_more")
-        // Play 연결·상품 조회가 끝난 보통 상태(광고 제거 · ₩2,900)
-        act.billing.simulateConnectedForTest("₩2,900")
-        idle()
-        scrollToRemoveAdsCard(act)
-        save(captureBitmap(act), "remove_ads.png")
-
-        // 구매 완료 → `광고 제거 완료 ✓` 배지 · 즉시 배너 숨김
-        val ok: BillingResult = BillingResult.newBuilder()
-            .setResponseCode(BillingClient.BillingResponseCode.OK).build()
-        val purchase = Purchase(
-            """{"orderId":"GPA.1234-5678-1234-56789","packageName":"com.jootaanim.percentcalc",""" +
-                """"productId":"remove_ads","purchaseTime":1767000000000,"purchaseState":0,""" +
-                """"purchaseToken":"tok-screenshot-001","acknowledged":false}""",
-            "sig"
+        val bmp = captureBitmap(act)
+        save(bmp, "05_settings.png")
+        assertNotNull(findTag(act.window.decorView, "more_share_card"))
+        assertNotNull(findTag(act.window.decorView, "btn_share_app"))
+        assertNotNull(findTag(act.window.decorView, "btn_more_apps"))
+        assertTrue(
+            "헤더 ⓘ 버튼 없음",
+            findTag(act.window.decorView, "btn_info") == null,
         )
-        act.billing.simulatePurchasesUpdatedForTest(ok, listOf(purchase))
-        idle()
-        scrollToRemoveAdsCard(act)
-        assertEquals(View.GONE, findTag(act.window.decorView, "banner_slot")?.visibility)
-        assertEquals(View.VISIBLE, findTag(act.window.decorView, "remove_ads_badge")?.visibility)
-        save(captureBitmap(act), "ad_removed.png")
+        val files = listOf("05_settings.png")
+        for (f in files) {
+            val file = File(outDir, f)
+            assertTrue("screenshot exists: ${file.absolutePath}", file.isFile)
+            assertTrue(file.length() > 10_000)
+        }
     }
 }
